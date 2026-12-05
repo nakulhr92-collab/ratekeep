@@ -17,6 +17,8 @@
         <option value="year-asc">Oldest first</option>
         <option value="title">Title A–Z</option>
       </select>
+      <button class="chip" id="surprise" type="button" aria-label="Open a random game"
+              style="border-color:rgba(124,92,255,.5);color:#ded8ff;background:rgba(124,92,255,.14);white-space:nowrap">🎲 Surprise me</button>
     </div>
 
     <div class="chips" id="chips"></div>
