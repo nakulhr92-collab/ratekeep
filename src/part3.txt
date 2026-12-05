@@ -1,0 +1,74 @@
+    <section class="hero">
+      <h2>The games that <span>earned their scores</span>.</h2>
+      <p>A hand-picked library of modern and classic titles with their Metacritic critic scores, out of 100. Search by name, filter by genre, and sort to find your next favourite.</p>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <div class="controls">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search games, studios or genres…" autocomplete="off" />
+      </div>
+      <select id="sort" aria-label="Sort games">
+        <option value="score-desc">Highest rated</option>
+        <option value="score-asc">Lowest rated</option>
+        <option value="year-desc">Newest first</option>
+        <option value="year-asc">Oldest first</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No games match that search. Try a different title or genre.</div>
+  </main>
+
+  <section id="detailView" hidden></section>
+
+  <footer>
+    <span>RateKeep · built for browsing</span>
+    <span>Scores: <a href="https://www.metacritic.com" target="_blank" rel="noopener">Metacritic</a> critic and user scores, for the platform shown on each page. Cover art © their respective publishers, sourced from Steam, Wikipedia and minecraft.net for this demo.</span>
+  </footer>
+</div>
+
+<script>
+/* Scores are Metacritic scores, each taken for the platform in "p".
+   s = critic score (Metascore, out of 100), u = user score (out of 10).
+   Verified against metacritic.com in December 2026. */
+const GAMES = [
+  { t:"The Legend of Zelda: Breath of the Wild", y:2017, g:"Action-Adventure", s:97, u:8.9, d:"Nintendo", p:"Switch",
+    l:"the-legend-of-zelda-breath-of-the-wild",
+    desc:"Link wakes with no memory in a ruined Hyrule and is free to climb, cook and wander anywhere. Its open-air design reset expectations for exploration in big-budget games." },
+  { t:"Super Mario Odyssey", y:2017, g:"Platformer", s:97, u:9.0, d:"Nintendo", p:"Switch",
+    l:"super-mario-odyssey",
+    desc:"Mario travels the world in an airship to rescue Peach, using his new cap, Cappy, to possess enemies and objects. Each kingdom is a dense sandbox of moons to collect." },
+  { t:"Red Dead Redemption 2", y:2018, g:"Action-Adventure", s:97, u:9.0, d:"Rockstar Games", p:"PS4",
+    l:"red-dead-redemption-2",
+    desc:"A prequel following Arthur Morgan and the Van der Linde gang as the frontier era closes in on them. Its slow, detailed world and character work set it apart from most open-world games." },
+  { t:"Grand Theft Auto V", y:2013, g:"Action-Adventure", s:97, u:8.2, d:"Rockstar Games", p:"Xbox 360",
+    l:"grand-theft-auto-v",
+    desc:"Three criminals in Los Santos pull heists that let you switch between them mid-mission. Its satirical take on modern America and long-running online mode made it one of the best-selling games ever." },
+  { t:"Elden Ring", y:2022, g:"RPG", s:96, u:8.5, d:"FromSoftware", p:"PS5",
+    l:"elden-ring",
+    desc:"FromSoftware's open-world take on the Souls formula, with a mythology built alongside George R. R. Martin. You explore the Lands Between at your own pace, dying often and learning fast." },
+  { t:"Baldur's Gate 3", y:2023, g:"RPG", s:96, u:9.1, d:"Larian Studios", p:"PC",
+    l:"baldurs-gate-3",
+    desc:"A party-based RPG set in the Forgotten Realms, built around choices that stick and companions who react to them. Its depth and freedom made it a benchmark for the genre." },
+  { t:"Half-Life 2", y:2004, g:"Shooter", s:96, u:9.1, d:"Valve", p:"PC",
+    l:"half-life-2",
+    desc:"Gordon Freeman returns to a City 17 occupied by the Combine, with physics-driven puzzles and weapons. It is still cited as a high point of first-person storytelling." },
+  { t:"BioShock", y:2007, g:"Shooter", s:96, u:8.7, d:"2K Games", p:"Xbox 360",
+    l:"bioshock",
+    desc:"You descend into Rapture, an underwater city built on an objectivist dream gone wrong. Its plasmid powers and the Little Sister choice gave shooters a moral dimension." },
+  { t:"The Legend of Zelda: Tears of the Kingdom", y:2023, g:"Action-Adventure", s:96, u:8.6, d:"Nintendo", p:"Switch",
+    l:"the-legend-of-zelda-tears-of-the-kingdom",
+    desc:"A direct sequel to Breath of the Wild that adds sky islands, deep caverns and the ability to fuse objects together. Its building tools turned traversal into a puzzle." },
+  { t:"Persona 5 Royal", y:2020, g:"RPG", s:95, u:8.8, d:"Atlus", p:"PS4",
+    l:"persona-5-royal",
+    desc:"A group of Tokyo teenagers enter palaces inside corrupted adults and steal their hearts. The Royal edition adds a new semester, characters and combat depth." },
+  { t:"Portal 2", y:2011, g:"Puzzle", s:95, u:8.9, d:"Valve", p:"Xbox 360",
+    l:"portal-2",
+    desc:"Chell returns to Aperture Science with new gels and a full co-operative campaign alongside GLaDOS and Wheatley. Its writing is as sharp as its puzzles." },
+  { t:"God of War", y:2018, g:"Action-Adventure", s:94, u:9.0, d:"Santa Monica Studio", p:"PS4",
+    l:"god-of-war",
