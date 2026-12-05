@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cat src/part1.txt src/part2.txt src/part3.txt src/part4.txt src/part5.txt src/part6.txt src/part7.txt > _site/index.html
+          cat src/part1.txt src/part2.txt src/part3.txt src/part4.txt src/part5.txt src/part6.txt src/part7.txt src/part8.txt > _site/index.html
           touch _site/.nojekyll
           wc -c _site/index.html
       - uses: actions/configure-pages@v5
