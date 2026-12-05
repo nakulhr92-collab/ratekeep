@@ -105,19 +105,20 @@ const reduceMotion = window.matchMedia
 
 const revealObserver = (!reduceMotion && "IntersectionObserver" in window)
   ? new IntersectionObserver((entries) => {
+      let i = 0;
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          revealObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        // small stagger per batch so a row still ripples in, capped so nothing waits long
+        entry.target.style.transitionDelay = Math.min(i++, 3) * 30 + "ms";
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 })
+    }, { rootMargin: "0px 0px 160px 0px", threshold: 0 })
   : null;
 
 function markCards() {
-  grid.querySelectorAll(".card:not(.reveal)").forEach((card, i) => {
+  grid.querySelectorAll(".card:not(.reveal)").forEach((card) => {
     card.classList.add("reveal");
-    card.style.transitionDelay = Math.min(i, 9) * 45 + "ms";
     if (revealObserver) revealObserver.observe(card);
     else card.classList.add("in");
   });
