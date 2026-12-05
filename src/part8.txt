@@ -137,10 +137,21 @@ if ("MutationObserver" in window) {
   layer.className = "bg-mosaic";
   layer.setAttribute("aria-hidden", "true");
 
-  const half = Math.ceil(urls.length / 2);
-  [urls.slice(0, half), urls.slice(half)].forEach((row) => {
+  const narrow = window.matchMedia("(max-width: 560px)").matches;
+  const tileW = narrow ? 112 : 150;
+  const rowH = Math.round(tileW * 1.5 + 10);
+  const rows = Math.min(6, Math.ceil(window.innerHeight / rowH) + 1);
+  const perRow = 12;
+
+  for (let r = 0; r < rows; r++) {
+    const row = [];
+    for (let i = 0; i < perRow; i++) row.push(urls[(r * perRow + i) % urls.length]);
+
     const track = document.createElement("div");
     track.className = "bg-track";
+    track.style.animationDuration = 120 + r * 22 + "s";
+    if (r % 2) track.style.animationDirection = "reverse";
+
     row.concat(row).forEach((src) => {          // duplicated so the drift loops seamlessly
       const tile = document.createElement("div");
       tile.className = "bg-tile";
@@ -153,7 +164,7 @@ if ("MutationObserver" in window) {
       track.appendChild(tile);
     });
     layer.appendChild(track);
-  });
+  }
 
   const veil = document.createElement("div");
   veil.className = "bg-veil";
