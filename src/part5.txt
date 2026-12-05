@@ -42,7 +42,7 @@ const COVERS = {
   "it-takes-two": "https://cdn.cloudflare.steamstatic.com/steam/apps/1426210/library_600x900.jpg",
   "vampire-survivors": "https://cdn.cloudflare.steamstatic.com/steam/apps/1794680/library_600x900.jpg",
   "cyberpunk-2077": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg",
-  "minecraft": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/About-Minecraft_Featured-Image-0_570x321.jpg",
+  "minecraft": "https://web.archive.org/web/2024id_/https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/About-Minecraft_Featured-Image-0_570x321.jpg",
   "overwatch": "https://upload.wikimedia.org/wikipedia/en/5/51/Overwatch_cover_art.jpg",
 };
 
