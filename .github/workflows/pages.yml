@@ -26,6 +26,14 @@ jobs:
           cat src/part1.txt src/part2.txt src/part3.txt src/part4.txt src/part5.txt src/part6.txt src/part7.txt src/part8.txt > _site/index.html
           touch _site/.nojekyll
           wc -c _site/index.html
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build social share image
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet pillow
+          python scripts/make_og_image.py _site/og-cover.jpg
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
