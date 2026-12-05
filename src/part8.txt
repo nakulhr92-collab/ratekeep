@@ -98,4 +98,33 @@ renderStats();
 renderChips();
 renderGrid();
 route();
+
+/* ---------- scroll reveal ---------- */
+const reduceMotion = window.matchMedia
+  && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const revealObserver = (!reduceMotion && "IntersectionObserver" in window)
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 })
+  : null;
+
+function markCards() {
+  grid.querySelectorAll(".card:not(.reveal)").forEach((card, i) => {
+    card.classList.add("reveal");
+    card.style.transitionDelay = Math.min(i, 9) * 45 + "ms";
+    if (revealObserver) revealObserver.observe(card);
+    else card.classList.add("in");
+  });
+}
+
+markCards();
+if ("MutationObserver" in window) {
+  new MutationObserver(markCards).observe(grid, { childList: true });
+}
 </script>
