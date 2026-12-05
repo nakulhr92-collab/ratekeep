@@ -149,7 +149,7 @@ if ("MutationObserver" in window) {
 
     const track = document.createElement("div");
     track.className = "bg-track";
-    track.style.animationDuration = 120 + r * 22 + "s";
+    track.style.animationDuration = 48 + r * 7 + "s";
     if (r % 2) track.style.animationDirection = "reverse";
 
     row.concat(row).forEach((src) => {          // duplicated so the drift loops seamlessly
