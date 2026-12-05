@@ -59,32 +59,40 @@
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
   .logo{
     position:relative;width:46px;height:46px;border-radius:14px;
-    background:linear-gradient(145deg,#9a7bff,var(--accent) 28%,#4a7cff 62%,var(--accent-2));
+    background:linear-gradient(155deg,#b39bff,#8b6cff 26%,#4a7cff 62%,#2fe0b3);
     display:grid;place-items:center;
     font-family:"Space Grotesk",Inter,sans-serif;
-    font-size:24px;font-weight:700;line-height:1;color:#0b0d12;
-    transform:rotate(-5deg);
-    box-shadow:0 12px 30px rgba(124,92,255,.45),
-               inset 0 1px 0 rgba(255,255,255,.55),
-               inset 0 -2px 6px rgba(0,0,0,.22);
+    font-size:25px;font-weight:700;line-height:1;color:#080a10;
+    transform:rotate(-6deg);
+    box-shadow:0 12px 30px rgba(124,92,255,.5),
+               inset 0 0 0 1px rgba(255,255,255,.45),
+               inset 0 -8px 16px rgba(0,0,0,.18);
     transition:transform .3s cubic-bezier(.2,.8,.3,1.3), box-shadow .3s;
   }
   .logo::before{                       /* stacked poster tucked behind the mark */
     content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
-    background:linear-gradient(145deg,var(--accent-2),var(--accent));
-    transform:translate(5px,5px) rotate(7deg);opacity:.5;
+    background:linear-gradient(155deg,var(--accent-2),var(--accent));
+    transform:translate(6px,7px) rotate(9deg);opacity:.6;
   }
-  .logo::after{                        /* little spark */
-    content:"";position:absolute;top:-3px;right:-4px;width:12px;height:12px;border-radius:50%;
-    background:radial-gradient(circle at 32% 30%,#fff,var(--accent-2) 72%);
-    box-shadow:0 0 14px rgba(56,225,176,.85);
+  .logo::after{                        /* four-point spark */
+    content:"";position:absolute;top:-6px;right:-7px;width:16px;height:16px;
+    background:radial-gradient(circle at 35% 30%,#ffffff,var(--accent-2) 78%);
+    clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+    filter:drop-shadow(0 0 8px rgba(56,225,176,.9));
+    transform:rotate(-8deg);
   }
   .brand:hover .logo{transform:rotate(3deg) translateY(-2px) scale(1.05)}
   .brand h1{
     margin:0;font-family:"Space Grotesk",Inter,sans-serif;
     font-size:24px;font-weight:700;letter-spacing:-.9px;line-height:1;
-    background:linear-gradient(100deg,#fff 4%,var(--accent-2) 42%,#6ea8ff 70%,var(--accent));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background:linear-gradient(100deg,#fff 2%,#b8f5e3 34%,var(--accent-2) 50%,#6ea8ff 74%,var(--accent));
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+  }
+  .brand h1::after{                    /* glowing tick after the wordmark */
+    content:"✦";margin-left:5px;font-size:12px;vertical-align:super;
+    -webkit-text-fill-color:var(--accent-2);color:var(--accent-2);
+    text-shadow:0 0 12px rgba(56,225,176,.85);
   }
   .brand p{
     margin:5px 0 0;font-size:9.5px;font-weight:700;letter-spacing:.19em;
