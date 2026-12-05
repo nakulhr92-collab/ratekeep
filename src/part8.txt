@@ -1,0 +1,86 @@
+<script>
+/* Later additions, appended so the library can grow without rewriting the main data block. */
+GAMES.push(
+  { t:"The Elder Scrolls V: Skyrim", y:2011, g:"RPG", s:96, u:8.7, d:"Bethesda Game Studios", p:"Xbox 360",
+    l:"the-elder-scrolls-v-skyrim",
+    desc:"A dragon returns and the last Dragonborn is free to ignore the main quest entirely. Its mod scene and sheer scale kept it installed on PCs for a decade." },
+  { t:"Dark Souls III", y:2016, g:"RPG", s:89, u:8.8, d:"FromSoftware", p:"PS4",
+    l:"dark-souls-iii",
+    desc:"The series' final entry tightens the combat and revisits the places that made it famous. Faster fights, still punishing, with some of the best boss encounters in the trilogy." },
+  { t:"DOOM", y:2016, g:"Shooter", s:85, u:8.4, d:"id Software", p:"PS4",
+    l:"doom",
+    desc:"A restart that sends you straight into the fight with no reloading and no cover. Critics praised how confidently it understood what makes Doom Doom." },
+  { t:"Fallout: New Vegas", y:2010, g:"RPG", s:84, u:8.8, d:"Obsidian Entertainment", p:"PC",
+    l:"fallout-new-vegas",
+    desc:"A courier is shot and left for dead in the Mojave, then gets to decide which faction wins. Its writing and branching quests are why players still rate it above the bigger Fallouts." },
+  { t:"Left 4 Dead 2", y:2009, g:"Shooter", s:89, u:8.4, d:"Valve", p:"PC",
+    l:"left-4-dead-2",
+    desc:"Four survivors push through the American South while an AI director reshuffles the hordes each run. Co-op tension that has not really been matched since." },
+  { t:"Ori and the Will of the Wisps", y:2020, g:"Platformer", s:90, u:8.9, d:"Moon Studios", p:"Xbox One",
+    l:"ori-and-the-will-of-the-wisps",
+    desc:"A forest spirit searches for a lost owl in a metroidvania with unusually fluid movement. Critics called the animation and soundtrack as strong as the platforming." },
+  { t:"Into the Breach", y:2018, g:"Roguelike", s:90, u:7.9, d:"Subset Games", p:"PC",
+    l:"into-the-breach",
+    desc:"Turn-based mech combat on tiny grids where every move is visible before you commit. Critics praised its clarity: losses feel like your mistake, never the dice." },
+  { t:"Return of the Obra Dinn", y:2018, g:"Puzzle", s:89, u:8.6, d:"Lucas Pope", p:"PC",
+    l:"return-of-the-obra-dinn",
+    desc:"An insurance investigator works out how sixty sailors died, one frozen moment at a time. Monochrome and entirely deduction, with no hand-holding at all." },
+  { t:"Outer Wilds", y:2019, g:"Action-Adventure", s:85, u:8.9, d:"Mobius Digital", p:"PC",
+    l:"outer-wilds",
+    desc:"A solar system resets every 22 minutes and the only thing you keep is what you learned. Critics treated the knowledge-as-progress design as genuinely new." },
+  { t:"Papers, Please", y:2013, g:"Puzzle", s:85, u:8.4, d:"Lucas Pope", p:"PC",
+    l:"papers-please",
+    desc:"You stamp passports at a border checkpoint and feed a family on the wage. Its small rules end up asking much larger questions than most big games." },
+  { t:"Balatro", y:2024, g:"Roguelike", s:90, u:8.4, d:"LocalThunk", p:"PC",
+    l:"balatro",
+    desc:"Poker hands become a deckbuilding engine, and the numbers spiral fast. Made largely by one person, and critics found the pull almost unreasonable." },
+  { t:"Stray", y:2022, g:"Action-Adventure", s:82, u:8.2, d:"BlueTwelve Studio", p:"PC",
+    l:"stray",
+    desc:"A cat walks through a walled city of robots and helps them work out what they are. Critics praised the atmosphere and found the stealth sections the weakest part." },
+  { t:"Rocket League", y:2015, g:"Simulation", s:86, u:7.5, d:"Psyonix", p:"PC",
+    l:"rocket-league",
+    desc:"Football with cars, and a physics model people have spent years mastering. Critics noted how easy it is to start and how high the ceiling goes." },
+  { t:"What Remains of Edith Finch", y:2017, g:"Action-Adventure", s:89, u:8.4, d:"Giant Sparrow", p:"PC",
+    l:"what-remains-of-edith-finch",
+    desc:"A young woman returns to her family home and plays through how each relative died. Every story gets its own mechanic, which is why critics remembered it." }
+);
+
+Object.assign(COVERS, {
+  "the-elder-scrolls-v-skyrim": "https://cdn.cloudflare.steamstatic.com/steam/apps/72850/library_600x900.jpg",
+  "dark-souls-iii": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_600x900.jpg",
+  "doom": "https://cdn.cloudflare.steamstatic.com/steam/apps/379720/library_600x900.jpg",
+  "fallout-new-vegas": "https://cdn.cloudflare.steamstatic.com/steam/apps/22380/library_600x900.jpg",
+  "left-4-dead-2": "https://cdn.cloudflare.steamstatic.com/steam/apps/550/library_600x900.jpg",
+  "ori-and-the-will-of-the-wisps": "https://cdn.cloudflare.steamstatic.com/steam/apps/1057090/library_600x900.jpg",
+  "into-the-breach": "https://cdn.cloudflare.steamstatic.com/steam/apps/590380/library_600x900.jpg",
+  "return-of-the-obra-dinn": "https://cdn.cloudflare.steamstatic.com/steam/apps/653530/library_600x900.jpg",
+  "outer-wilds": "https://cdn.cloudflare.steamstatic.com/steam/apps/753640/library_600x900.jpg",
+  "papers-please": "https://cdn.cloudflare.steamstatic.com/steam/apps/239030/library_600x900.jpg",
+  "balatro": "https://cdn.cloudflare.steamstatic.com/steam/apps/2379780/library_600x900.jpg",
+  "stray": "https://cdn.cloudflare.steamstatic.com/steam/apps/1332010/library_600x900.jpg",
+  "rocket-league": "https://cdn.cloudflare.steamstatic.com/steam/apps/252950/library_600x900.jpg",
+  "what-remains-of-edith-finch": "https://cdn.cloudflare.steamstatic.com/steam/apps/501300/library_600x900.jpg"
+});
+
+Object.assign(NOTES, {
+  "The Elder Scrolls V: Skyrim": "Critics called the scale and freedom the achievement; the mod support and the fact people are still playing it is the argument for its score.",
+  "Dark Souls III": "Tighter combat and a whole game of references to the earlier titles — critics saw it as FromSoftware closing the loop with confidence.",
+  "DOOM": "Critics rewarded the speed: no weapon reloading, no cover shooting, and a campaign that rarely gives you a quiet moment.",
+  "Fallout: New Vegas": "Its reputation rests on choices that actually branch; the Metascore reflects a buggy launch, and players rate the writing well above that.",
+  "Left 4 Dead 2": "The AI director keeps the pacing unpredictable, which is why critics treated it as more than a level pack for the first game.",
+  "Ori and the Will of the Wisps": "Critics praised how precisely it controls and how much the animation and score carry the storytelling.",
+  "Into the Breach": "Every threat is telegraphed, so critics judged it on pure tactical clarity rather than luck.",
+  "Return of the Obra Dinn": "Deduction without a hint system — critics admired how completely it trusts the player.",
+  "Outer Wilds": "Progress is knowledge, not gear; critics called that the most interesting idea in adventure games that year.",
+  "Papers, Please": "Small bureaucratic rules that end up saying something; critics praised the restraint, though the looping days divide players.",
+  "Balatro": "Critics were struck that a poker roguelike made by one developer had this much pull; the loop is short, and the numbers never stop climbing.",
+  "Stray": "Atmosphere and a cat carry it — critics found the world-building stronger than the actual stealth.",
+  "Rocket League": "Easy to start, hard to master; critics noted how well the physics hold up in competitive play.",
+  "What Remains of Edith Finch": "Each death gets its own mechanic, which critics called the most inventive use of a short narrative game."
+});
+
+renderStats();
+renderChips();
+renderGrid();
+route();
+</script>
