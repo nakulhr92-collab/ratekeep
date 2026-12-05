@@ -1,0 +1,115 @@
+function renderGrid() {
+  const list = currentList();
+  emptyEl.hidden = list.length > 0;
+  grid.innerHTML = list.map((g) => {
+    const i = GAMES.indexOf(g);
+    const cls = critTier(g.s);
+    return `
+      <a class="card" href="#/game/${slugOf(g.t)}">
+        <div class="cover">
+          ${coverArt(g, i)}
+          <img class="cover-img" src="${coverSrc(g)}" alt="Cover art for ${g.t}" loading="lazy"
+               onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${slugOf(g.t)}.png'}else{this.remove()}" />
+          <span class="badge ${cls}" title="Metacritic critic score — ${g.p}">${g.s}</span>
+          <span class="tag">${g.g}</span>
+        </div>
+        <div class="info">
+          <h3>${g.t}</h3>
+          <div class="meta">${g.y} · ${g.d}</div>
+          <div class="meta plat">Metacritic · ${g.p}</div>
+          <div class="bar"><i class="${cls}" style="width:${g.s}%"></i></div>
+        </div>
+      </a>`;
+  }).join("");
+}
+
+/* ---------- detail page ---------- */
+
+function renderDetail(g, i) {
+  const cTier = critTier(g.s);
+  const uTier = userTier(g.u);
+  detailView.innerHTML = `
+    <a class="backlink" href="#/">← All games</a>
+
+    <article class="detail">
+      <div class="detail-cover">
+        ${coverArt(g, i, "d")}
+        <img class="cover-img" src="${coverSrc(g)}" alt="Cover art for ${g.t}"
+             onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${slugOf(g.t)}.png'}else{this.remove()}" />
+        <span class="cover-score" style="${cTier === "mid" ? "color:#ffc659;border-color:rgba(255,198,89,.45)" : cTier === "low" ? "color:#ff8a8a;border-color:rgba(255,107,107,.45)" : ""}">${g.s}</span>
+      </div>
+
+      <div>
+        <div class="detail-head">
+          <span class="tag">${g.g}</span>
+          <h2>${g.t}</h2>
+          <div class="detail-sub">${g.y} · <em>${g.d}</em></div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile">
+            <span class="tile-label">Critic score</span>
+            <b class="tile-num ${cTier}">${g.s}<small>/100</small></b>
+            <span class="tile-note">Metacritic · ${PLATFORMS[g.p] || g.p}</span>
+          </div>
+          <div class="tile">
+            <span class="tile-label">User score</span>
+            <b class="tile-num ${uTier}">${g.u.toFixed(1)}<small>/10</small></b>
+            <span class="tile-note">Metacritic player ratings</span>
+          </div>
+        </div>
+
+        <p class="detail-desc">${g.desc}</p>
+
+        <dl class="specs">
+          <div><dt>Released</dt><dd>${g.y}</dd></div>
+          <div><dt>Studio</dt><dd>${g.d}</dd></div>
+          <div><dt>Genre</dt><dd>${g.g}</dd></div>
+          <div><dt>Score platform</dt><dd>${PLATFORMS[g.p] || g.p}</dd></div>
+        </dl>
+
+        <a class="cta" href="${metacriticUrl(g)}" target="_blank" rel="noopener">Read the reviews on Metacritic ↗</a>
+      </div>
+    </article>`;
+
+  document.title = g.t + " — RateKeep";
+}
+
+/* ---------- routing ---------- */
+
+function route() {
+  const hash = location.hash.replace(/^#\/?/, "");
+  const m = hash.match(/^game\/([a-z0-9-]+)$/);
+
+  if (m) {
+    let index = GAMES.findIndex(x => slugOf(x.t) === m[1]);
+    if (index === -1) { location.hash = "#/"; return; }
+    libraryView.hidden = true;
+    detailView.hidden = false;
+    renderDetail(GAMES[index], index);
+    window.scrollTo(0, 0);
+  } else {
+    detailView.hidden = true;
+    libraryView.hidden = false;
+    document.title = baseTitle;
+  }
+}
+
+chipsEl.addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  genre = btn.dataset.genre;
+  renderChips();
+  renderGrid();
+});
+qEl.addEventListener("input", renderGrid);
+sortEl.addEventListener("change", renderGrid);
+window.addEventListener("hashchange", route);
+
+renderStats();
+renderChips();
+renderGrid();
+route();
+</script>
+</body>
+</html>
