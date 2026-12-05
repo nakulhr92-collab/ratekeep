@@ -79,6 +79,21 @@ Object.assign(NOTES, {
   "What Remains of Edith Finch": "Each death gets its own mechanic, which critics called the most inventive use of a short narrative game."
 });
 
+/* ---------- surprise me ---------- */
+
+function surprise() {
+  if (!GAMES.length) return;
+  const current = (location.hash.match(/^#\/game\/([a-z0-9-]+)$/) || [])[1];
+  const pool = current && GAMES.length > 1 ? GAMES.filter(x => slugOf(x.t) !== current) : GAMES;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const target = "#/game/" + slugOf(pick.t);
+  if (location.hash === target) route();
+  else location.hash = target;
+}
+
+const surpriseBtn = document.getElementById("surprise");
+if (surpriseBtn) surpriseBtn.addEventListener("click", surprise);
+
 renderStats();
 renderChips();
 renderGrid();
