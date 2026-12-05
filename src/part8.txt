@@ -128,4 +128,38 @@ markCards();
 if ("MutationObserver" in window) {
   new MutationObserver(markCards).observe(grid, { childList: true });
 }
+
+/* ---------- poster mosaic background ---------- */
+(function posterWall() {
+  if (document.querySelector(".bg-mosaic") || !Object.keys(COVERS).length) return;
+  const urls = Object.keys(COVERS).map((k) => COVERS[k]);
+  const layer = document.createElement("div");
+  layer.className = "bg-mosaic";
+  layer.setAttribute("aria-hidden", "true");
+
+  const half = Math.ceil(urls.length / 2);
+  [urls.slice(0, half), urls.slice(half)].forEach((row) => {
+    const track = document.createElement("div");
+    track.className = "bg-track";
+    row.concat(row).forEach((src) => {          // duplicated so the drift loops seamlessly
+      const tile = document.createElement("div");
+      tile.className = "bg-tile";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      tile.appendChild(img);
+      track.appendChild(tile);
+    });
+    layer.appendChild(track);
+  });
+
+  const veil = document.createElement("div");
+  veil.className = "bg-veil";
+  veil.setAttribute("aria-hidden", "true");
+
+  document.body.insertBefore(layer, document.body.firstChild);
+  document.body.insertBefore(veil, layer.nextSibling);
+})();
 </script>
