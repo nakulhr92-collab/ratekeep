@@ -176,7 +176,7 @@
   /* ---------- poster mosaic background ---------- */
   .bg-mosaic{
     position:fixed;inset:-8%;z-index:0;pointer-events:none;overflow:hidden;
-    filter:blur(4px) saturate(.9);opacity:.58;
+    filter:blur(3px) saturate(.95);opacity:.72;
     transform:rotate(-3deg) scale(1.08);
   }
   .bg-track{
@@ -197,13 +197,13 @@
     background:
       radial-gradient(900px 520px at 12% -8%, rgba(124,92,255,.22), transparent 62%),
       radial-gradient(820px 480px at 92% 0%, rgba(56,225,176,.13), transparent 64%),
-      linear-gradient(180deg,rgba(11,13,18,.52),rgba(11,13,18,.64) 45%,rgba(11,13,18,.78));
+      linear-gradient(180deg,rgba(11,13,18,.46),rgba(11,13,18,.60) 45%,rgba(11,13,18,.76));
   }
   /* lifted a touch so muted copy keeps its contrast over the artwork */
-  .wrap{position:relative;z-index:1;--muted:#98a1b6}
+  .wrap{position:relative;z-index:1;--muted:#a6afc4}
   @media (max-width:560px){
     .bg-tile{width:112px}
-    .bg-mosaic{opacity:.45}
+    .bg-mosaic{opacity:.55}
   }
   @media (prefers-reduced-motion:reduce){
     .bg-track{animation:none}
