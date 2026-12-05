@@ -1,0 +1,82 @@
+    l:"it-takes-two",
+    desc:"A co-op adventure about a couple working through a divorce, with a new mechanic in almost every level. It can only be played with a second person." },
+  { t:"Vampire Survivors", y:2022, g:"Roguelike", s:86, u:8.1, d:"Poncle", p:"PC",
+    l:"vampire-survivors",
+    desc:"A bullet-heaven game where your only job is to move and let the weapons do the rest. Its simple loop and low price made it a phenomenon." },
+  { t:"Cyberpunk 2077", y:2020, g:"RPG", s:86, u:7.4, d:"CD Projekt Red", p:"PC",
+    l:"cyberpunk-2077",
+    desc:"Night City, a mercenary, and the engram of a dead rockstar stuck in your head. A troubled launch gave way to a much-improved game after years of patches." }
+];
+
+/* Official cover art, served from each publisher's CDN / Wikimedia. */
+const COVERS = {
+  "the-legend-of-zelda-breath-of-the-wild": "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
+  "super-mario-odyssey": "https://upload.wikimedia.org/wikipedia/en/8/8d/Super_Mario_Odyssey.jpg",
+  "red-dead-redemption-2": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg",
+  "grand-theft-auto-v": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900.jpg",
+  "elden-ring": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg",
+  "baldurs-gate-3": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/library_600x900.jpg",
+  "half-life-2": "https://cdn.cloudflare.steamstatic.com/steam/apps/220/library_600x900.jpg",
+  "bioshock": "https://cdn.cloudflare.steamstatic.com/steam/apps/7670/library_600x900.jpg",
+  "the-legend-of-zelda-tears-of-the-kingdom": "https://upload.wikimedia.org/wikipedia/en/f/fb/The_Legend_of_Zelda_Tears_of_the_Kingdom_cover.jpg",
+  "persona-5-royal": "https://cdn.cloudflare.steamstatic.com/steam/apps/1687950/library_600x900.jpg",
+  "portal-2": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/library_600x900.jpg",
+  "god-of-war": "https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_600x900.jpg",
+  "god-of-war-ragnarok": "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900.jpg",
+  "mass-effect-2": "https://cdn.cloudflare.steamstatic.com/steam/apps/24980/library_600x900.jpg",
+  "the-witcher-3-wild-hunt": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg",
+  "hades": "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/library_600x900.jpg",
+  "the-last-of-us-part-ii": "https://cdn.cloudflare.steamstatic.com/steam/apps/2531310/library_600x900.jpg",
+  "resident-evil-4": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900.jpg",
+  "celeste": "https://cdn.cloudflare.steamstatic.com/steam/apps/504230/library_600x900.jpg",
+  "bloodborne": "https://upload.wikimedia.org/wikipedia/en/6/68/Bloodborne_Cover_Wallpaper.jpg",
+  "journey": "https://cdn.cloudflare.steamstatic.com/steam/apps/638230/library_600x900.jpg",
+  "disco-elysium": "https://cdn.cloudflare.steamstatic.com/steam/apps/632470/library_600x900.jpg",
+  "sekiro-shadows-die-twice": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900.jpg",
+  "hollow-knight": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/library_600x900.jpg",
+  "animal-crossing-new-horizons": "https://upload.wikimedia.org/wikipedia/en/1/1f/Animal_Crossing_New_Horizons.jpg",
+  "dark-souls": "https://cdn.cloudflare.steamstatic.com/steam/apps/570940/library_600x900.jpg",
+  "stardew-valley": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/library_600x900.jpg",
+  "slay-the-spire": "https://cdn.cloudflare.steamstatic.com/steam/apps/646570/library_600x900.jpg",
+  "doom-eternal": "https://cdn.cloudflare.steamstatic.com/steam/apps/782330/library_600x900.jpg",
+  "it-takes-two": "https://cdn.cloudflare.steamstatic.com/steam/apps/1426210/library_600x900.jpg",
+  "vampire-survivors": "https://cdn.cloudflare.steamstatic.com/steam/apps/1794680/library_600x900.jpg",
+  "cyberpunk-2077": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg",
+  "minecraft": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/About-Minecraft_Featured-Image-0_570x321.jpg",
+  "overwatch": "https://upload.wikimedia.org/wikipedia/en/5/51/Overwatch_cover_art.jpg",
+};
+
+const coverSrc = g => COVERS[slugOf(g.t)] || `images/${slugOf(g.t)}.jpg`;
+
+const grid = document.getElementById("grid");
+const chipsEl = document.getElementById("chips");
+const emptyEl = document.getElementById("empty");
+const qEl = document.getElementById("q");
+const sortEl = document.getElementById("sort");
+const statsEl = document.getElementById("stats");
+const libraryView = document.getElementById("libraryView");
+const detailView = document.getElementById("detailView");
+const baseTitle = "RateKeep — Game Ratings";
+
+let genre = "All";
+
+const genres = ["All", ...Array.from(new Set(GAMES.map(g => g.g))).sort()];
+
+const PLATFORMS = {
+  "Switch":"Nintendo Switch",
+  "PS3":"PlayStation 3",
+  "PS4":"PlayStation 4",
+  "PS5":"PlayStation 5",
+  "PC":"PC",
+  "Xbox 360":"Xbox 360"
+};
+
+const slugOf = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/['’:]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const metacriticUrl = g => "https://www.metacritic.com/game/" + g.l + "/";
+
+/* ---------- generated cover art ---------- */
+
+function seedOf(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
