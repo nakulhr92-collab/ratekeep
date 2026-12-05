@@ -4,6 +4,27 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>RateKeep — Game Ratings</title>
+<meta name="description" content="A browsable library of 60 games with their real Metacritic critic and player scores, official cover art, and a short note on why each one is rated the way it is." />
+<meta name="theme-color" content="#0b0d12" />
+<link rel="canonical" href="https://nakulhr92-collab.github.io/ratekeep/" />
+
+<!-- link previews (WhatsApp, Slack, Discord, iMessage) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RateKeep" />
+<meta property="og:title" content="RateKeep — Game Ratings" />
+<meta property="og:description" content="60 games, real Metacritic critic and player scores, official cover art, and a note on why each one is rated the way it is." />
+<meta property="og:url" content="https://nakulhr92-collab.github.io/ratekeep/" />
+<meta property="og:image" content="https://nakulhr92-collab.github.io/ratekeep/og-cover.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="RateKeep — a library of game ratings with Metacritic scores" />
+
+<!-- X / Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RateKeep — Game Ratings" />
+<meta name="twitter:description" content="60 games, real Metacritic critic and player scores, official cover art, and a note on why each one is rated the way it is." />
+<meta name="twitter:image" content="https://nakulhr92-collab.github.io/ratekeep/og-cover.jpg" />
 <style>
   :root{
     --bg:#0b0d12;
