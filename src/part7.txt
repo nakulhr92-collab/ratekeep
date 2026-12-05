@@ -23,11 +23,87 @@ function renderGrid() {
   }).join("");
 }
 
+/* ---------- why each game is rated this way ---------- */
+
+const NOTES = {
+  "The Legend of Zelda: Breath of the Wild": "Critics rewarded how completely it rethought open-world exploration; the freedom to climb and wander still sets the bar.",
+  "Super Mario Odyssey": "A steady supply of invention — every kingdom introduces a new idea, and the cap mechanic keeps it playful rather than gimmicky.",
+  "Red Dead Redemption 2": "Praise centred on its writing and detail; the deliberate pace some players found slow is exactly what critics called immersive.",
+  "Grand Theft Auto V": "Three interlocking protagonists and a satirical Los Santos gave critics the most ambitious GTA yet, with very few dull missions.",
+  "Elden Ring": "FromSoftware's difficulty finally opened onto a world big enough to reward it — critics called the discovery the real reward.",
+  "Baldur's Gate 3": "Its freedom of choice holds up over a hundred hours, which is why critics treated it as a new standard for party RPGs.",
+  "Half-Life 2": "Physics, pacing and world-building arrived together in 2004; critics treated the result as a blueprint for the decade after.",
+  "BioShock": "Rapture's ideas carry the shooting, and the Little Sister choice gave reviewers something to argue about for years.",
+  "The Legend of Zelda: Tears of the Kingdom": "It builds on Breath of the Wild with construction and verticality; critics admired how rare a sequel this ambitious is.",
+  "Persona 5 Royal": "Style, soundtrack and a long calendar of choices; critics called the Royal edition the definitive cut of an already strong RPG.",
+  "Portal 2": "Puzzles and comedy are equally precise — critics singled out the writing as good enough to carry the whole game.",
+  "God of War": "Rebooting Kratos as a father worked: critics praised the single-take camera and the quieter, heavier tone.",
+  "God of War Ragnarök": "Bigger and more emotional than its predecessor, though critics noted it retreads some ground rather than reinventing it.",
+  "Mass Effect 2": "The squad-focused structure and its final mission are what critics cite when they call it the series' best.",
+  "The Witcher 3: Wild Hunt": "Side quests with real consequence, plus two expansions reviewers rated about as highly as the base game.",
+  "Hades": "Every death advances the story, which critics saw as the roguelike formula finally getting a narrative spine.",
+  "The Last of Us Part II": "Critics praised its craft and ambition; the much lower player score shows how divisive its story choices were.",
+  "Minecraft": "A sandbox judged on freedom rather than polish — the fact that it has no ending is the point.",
+  "Resident Evil 4": "A remake that keeps the original's pacing while modernising the controls; critics called it the template for remakes.",
+  "Celeste": "Steep difficulty paired with an assist mode and a story about anxiety, which critics saw as unusually humane design.",
+  "Bloodborne": "Faster, more aggressive Souls combat in a gothic setting critics found more cohesive than its predecessors.",
+  "Journey": "Two hours long and wordless, yet critics treated its ending as one of the best in games.",
+  "Disco Elysium": "Writing carries everything — critics described its skill system as the smartest use of dialogue in an RPG.",
+  "Overwatch": "Hero design made it instantly readable; the much lower player score reflects later balance and monetisation complaints.",
+  "Sekiro: Shadows Die Twice": "One weapon, one posture system, no builds — critics admired the focus even when the difficulty wall frustrated players.",
+  "Hollow Knight": "Hand-drawn art, a huge map and bosses that reward patience; critics noted how much game came from a small team.",
+  "Animal Crossing: New Horizons": "Real-time seasons made it a daily routine; critics praised the calm, while the player score reflects slower updates.",
+  "Dark Souls": "Punishing but fair, with level design critics still cite as the best-connected world in the genre.",
+  "Stardew Valley": "Farming, friendships and seasons in one loop; critics were struck that one person made almost all of it.",
+  "Slay the Spire": "Deckbuilding with real tension — critics credited it with defining a whole wave of roguelike card games.",
+  "DOOM Eternal": "Relentless resource-management combat; critics loved the aggression, while players found the platforming more divisive.",
+  "It Takes Two": "A new mechanic in nearly every level and no way to play alone; critics called it the best co-op game in years.",
+  "Vampire Survivors": "Almost no input, endless escalation — critics found the loop hypnotic and the price impossible to argue with.",
+  "Cyberpunk 2077": "Its launch problems dominate the record; the current score reflects years of patches and a much stronger game.",
+  "Grand Theft Auto IV": "Its seriousness and physics-driven world impressed critics at launch; the player score shows how the tone split people.",
+  "Batman: Arkham City": "Freeflow combat and a dense open district; critics called it the best use of a superhero licence to that point.",
+  "NieR: Automata": "Combat is only the surface — critics pointed to its multiple endings as the reason the game stays with you.",
+  "Undertale": "You can finish it without fighting anything, and critics treated that choice as the game's whole argument.",
+  "Dead Cells": "Combat feel first, runs second; critics praised how tightly the controls and the loop fit together.",
+  "Titanfall 2": "The campaign's movement and one time-bending level are what critics still single out years later.",
+  "Metal Gear Solid V: The Phantom Pain": "Systems-rich infiltration with almost no wrong way in; critics blamed its unfinished second half for holding it back.",
+  "Divinity: Original Sin II": "Elemental interactions and full co-op make every encounter a puzzle critics compared to tabletop play.",
+  "Monster Hunter: World": "Ecosystems and crafting depth; critics called the combat loop the most readable the series has ever been.",
+  "Resident Evil 2": "The pursuer and the cramped station keep tension high; critics called it a model remake.",
+  "INSIDE": "Wordless, tightly controlled and short — critics praised how much it says with almost nothing.",
+  "Horizon Zero Dawn": "Machine hunting is the hook; critics praised the combat and found the human story the weaker half."
+};
+
+const verdictOf = s =>
+  s >= 90 ? ["Universal acclaim", "#38e1b0"] :
+  s >= 75 ? ["Generally favorable", "#ffc659"] :
+            ["Mixed or average", "#ff8a8a"];
+
+function similarTo(g) {
+  const others = GAMES.filter(x => x.t !== g.t);
+  const same = others.filter(x => x.g === g.g)
+    .sort((a, b) => Math.abs(a.s - g.s) - Math.abs(b.s - g.s));
+  const out = same.slice(0, 3);
+  if (out.length < 3) {
+    others.filter(x => x.g !== g.g).sort((a, b) => b.s - a.s).forEach(x => {
+      if (out.length < 3 && out.indexOf(x) === -1) out.push(x);
+    });
+  }
+  return out;
+}
+
 /* ---------- detail page ---------- */
 
 function renderDetail(g, i) {
   const cTier = critTier(g.s);
   const uTier = userTier(g.u);
+  const [label, dot] = verdictOf(g.s);
+  const note = NOTES[g.t] || "Rated on the Metacritic critic score for the platform shown above.";
+  const gap = Math.round(g.s - g.u * 10);
+  const gapNote = gap >= 12 ? "Critics are markedly kinder than players." :
+                  gap <= -8 ? "Players rate it higher than critics did." : "";
+  const more = similarTo(g);
+
   detailView.innerHTML = `
     <a class="backlink" href="#/">← All games</a>
 
@@ -43,8 +119,10 @@ function renderDetail(g, i) {
         <div class="detail-head">
           <span class="tag">${g.g}</span>
           <h2>${g.t}</h2>
-          <div class="detail-sub">${g.y} · <em>${g.d}</em></div>
+          <div class="detail-sub">${g.y} · <em>${g.d}</em> · <em>${PLATFORMS[g.p] || g.p}</em></div>
         </div>
+
+        <div class="verdict"><i style="background:${dot}"></i>Metacritic: ${label}</div>
 
         <div class="tiles">
           <div class="tile">
@@ -59,16 +137,47 @@ function renderDetail(g, i) {
           </div>
         </div>
 
+        <div class="compare" aria-label="Critics versus players">
+          <div class="cmp">
+            <span>Critics</span>
+            <div class="track"><i style="width:${g.s}%;background:linear-gradient(90deg,#38e1b0,#6ea8ff)"></i></div>
+            <b>${g.s}</b>
+          </div>
+          <div class="cmp">
+            <span>Players</span>
+            <div class="track"><i style="width:${Math.round(g.u * 10)}%;background:linear-gradient(90deg,#ffc659,#ff9f43)"></i></div>
+            <b>${g.u.toFixed(1)}</b>
+          </div>
+          ${gapNote ? `<p class="cmp-note">${gapNote}</p>` : ""}
+        </div>
+
         <p class="detail-desc">${g.desc}</p>
+
+        <div class="why">
+          <h3>Why it's rated this way</h3>
+          <p>${note}</p>
+        </div>
 
         <dl class="specs">
           <div><dt>Released</dt><dd>${g.y}</dd></div>
           <div><dt>Studio</dt><dd>${g.d}</dd></div>
           <div><dt>Genre</dt><dd>${g.g}</dd></div>
           <div><dt>Score platform</dt><dd>${PLATFORMS[g.p] || g.p}</dd></div>
+          <div><dt>Metacritic rating</dt><dd>${label}</dd></div>
         </dl>
 
         <a class="cta" href="${metacriticUrl(g)}" target="_blank" rel="noopener">Read the reviews on Metacritic ↗</a>
+
+        <div class="more">
+          <h3>More like this</h3>
+          <div class="more-list">
+            ${more.map(m => `
+              <a href="#/game/${slugOf(m.t)}">
+                <strong>${m.t}</strong>
+                <small>${m.g} · ${m.s}/100 · ${m.y}</small>
+              </a>`).join("")}
+          </div>
+        </div>
       </div>
     </article>`;
 
