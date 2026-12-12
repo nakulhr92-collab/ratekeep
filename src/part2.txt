@@ -97,6 +97,25 @@
     transition:transform .16s, box-shadow .16s;
   }
   .cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(124,92,255,.42)}
+  .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 4px}
+  .cta.dl{
+    background:linear-gradient(135deg,#38e1b0,#2bb7ff);color:#041a15;
+    box-shadow:0 10px 26px rgba(56,225,176,.28);
+  }
+  .cta.dl:hover{box-shadow:0 14px 32px rgba(56,225,176,.4)}
+  .cta.ghost{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+    box-shadow:none;color:#dfe6f3;
+  }
+  .cta.ghost:hover{background:rgba(255,255,255,.09);border-color:#3a445e;box-shadow:none}
+
+  .cover .free-pill{
+    position:absolute;top:10px;left:10px;z-index:2;
+    font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    padding:4px 7px;border-radius:7px;
+    background:linear-gradient(135deg,#38e1b0,#2bb7ff);color:#041a15;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
 
   footer{
     margin-top:46px;padding-top:20px;border-top:1px solid var(--line);
@@ -205,6 +224,7 @@
     .bg-tile{width:112px}
     .bg-mosaic{opacity:.55}
   }
+
   @media (prefers-reduced-motion:reduce){
     .bg-track{animation:none}
   }
@@ -224,3 +244,4 @@
   </header>
 
   <main id="libraryView">
+
