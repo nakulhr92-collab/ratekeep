@@ -38,13 +38,14 @@ GAMES.push(
     l:"stray",
     desc:"A cat walks through a walled city of robots and helps them work out what they are. Critics praised the atmosphere and found the stealth sections the weakest part." },
   { t:"Rocket League", y:2015, g:"Simulation", s:86, u:7.5, d:"Psyonix", p:"PC",
-    l:"rocket-league",
+    l:"rocket-league", free:1, dl:"https://store.epicgames.com/en-US/p/rocket-league", dlName:"Epic Games Store",
     desc:"Football with cars, and a physics model people have spent years mastering. Critics noted how easy it is to start and how high the ceiling goes." },
   { t:"What Remains of Edith Finch", y:2017, g:"Action-Adventure", s:89, u:8.4, d:"Giant Sparrow", p:"PC",
     l:"what-remains-of-edith-finch",
     desc:"A young woman returns to her family home and plays through how each relative died. Every story gets its own mechanic, which is why critics remembered it." }
 );
 
+/* Free games are marked with free:1 and a dl link to the publisher's own store page. */
 Object.assign(COVERS, {
   "the-elder-scrolls-v-skyrim": "https://cdn.cloudflare.steamstatic.com/steam/apps/72850/library_600x900.jpg",
   "dark-souls-iii": "https://cdn.cloudflare.steamstatic.com/steam/apps/374320/library_600x900.jpg",
@@ -75,7 +76,7 @@ Object.assign(NOTES, {
   "Papers, Please": "Small bureaucratic rules that end up saying something; critics praised the restraint, though the looping days divide players.",
   "Balatro": "Critics were struck that a poker roguelike made by one developer had this much pull; the loop is short, and the numbers never stop climbing.",
   "Stray": "Atmosphere and a cat carry it — critics found the world-building stronger than the actual stealth.",
-  "Rocket League": "Easy to start, hard to master; critics noted how well the physics hold up in competitive play.",
+  "Rocket League": "Easy to start, hard to master; critics noted how well the physics hold up in competitive play. It has been free since 2020.",
   "What Remains of Edith Finch": "Each death gets its own mechanic, which critics called the most inventive use of a short narrative game."
 });
 
@@ -137,40 +138,3 @@ if ("MutationObserver" in window) {
   layer.className = "bg-mosaic";
   layer.setAttribute("aria-hidden", "true");
 
-  const narrow = window.matchMedia("(max-width: 560px)").matches;
-  const tileW = narrow ? 112 : 150;
-  const rowH = Math.round(tileW * 1.5 + 10);
-  const rows = Math.min(6, Math.ceil(window.innerHeight / rowH) + 1);
-  const perRow = 12;
-
-  for (let r = 0; r < rows; r++) {
-    const row = [];
-    for (let i = 0; i < perRow; i++) row.push(urls[(r * perRow + i) % urls.length]);
-
-    const track = document.createElement("div");
-    track.className = "bg-track";
-    track.style.animationDuration = 48 + r * 7 + "s";
-    track.style.animationDirection = r % 2 ? "reverse" : "normal";
-
-    row.concat(row).forEach((src) => {          // duplicated so the drift loops seamlessly
-      const tile = document.createElement("div");
-      tile.className = "bg-tile";
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      tile.appendChild(img);
-      track.appendChild(tile);
-    });
-    layer.appendChild(track);
-  }
-
-  const veil = document.createElement("div");
-  veil.className = "bg-veil";
-  veil.setAttribute("aria-hidden", "true");
-
-  document.body.insertBefore(layer, document.body.firstChild);
-  document.body.insertBefore(veil, layer.nextSibling);
-})();
-</script>
