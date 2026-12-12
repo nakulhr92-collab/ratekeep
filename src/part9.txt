@@ -1,0 +1,37 @@
+  const narrow = window.matchMedia("(max-width: 560px)").matches;
+  const tileW = narrow ? 112 : 150;
+  const rowH = Math.round(tileW * 1.5 + 10);
+  const rows = Math.min(6, Math.ceil(window.innerHeight / rowH) + 1);
+  const perRow = 12;
+
+  for (let r = 0; r < rows; r++) {
+    const row = [];
+    for (let i = 0; i < perRow; i++) row.push(urls[(r * perRow + i) % urls.length]);
+
+    const track = document.createElement("div");
+    track.className = "bg-track";
+    track.style.animationDuration = 48 + r * 7 + "s";
+    track.style.animationDirection = r % 2 ? "reverse" : "normal";
+
+    row.concat(row).forEach((src) => {          // duplicated so the drift loops seamlessly
+      const tile = document.createElement("div");
+      tile.className = "bg-tile";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      tile.appendChild(img);
+      track.appendChild(tile);
+    });
+    layer.appendChild(track);
+  }
+
+  const veil = document.createElement("div");
+  veil.className = "bg-veil";
+  veil.setAttribute("aria-hidden", "true");
+
+  document.body.insertBefore(layer, document.body.firstChild);
+  document.body.insertBefore(veil, layer.nextSibling);
+})();
+</script>
