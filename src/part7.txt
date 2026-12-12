@@ -11,6 +11,7 @@ function renderGrid() {
           <img class="cover-img" src="${coverSrc(g)}" alt="Cover art for ${g.t}" loading="lazy"
                onerror="if(!this.dataset.f){this.dataset.f=1;this.src='images/${slugOf(g.t)}.png'}else{this.remove()}" />
           <span class="badge ${cls}" title="Metacritic critic score — ${g.p}">${g.s}</span>
+          ${g.free ? `<span class="free-pill" title="Free to download">Free</span>` : ""}
           <span class="tag">${g.g}</span>
         </div>
         <div class="info">
@@ -49,7 +50,7 @@ const NOTES = {
   "Bloodborne": "Faster, more aggressive Souls combat in a gothic setting critics found more cohesive than its predecessors.",
   "Journey": "Two hours long and wordless, yet critics treated its ending as one of the best in games.",
   "Disco Elysium": "Writing carries everything — critics described its skill system as the smartest use of dialogue in an RPG.",
-  "Overwatch": "Hero design made it instantly readable; the much lower player score reflects later balance and monetisation complaints.",
+  "Dota 2": "Critics praised the depth and polish of a free game; the lower player score reflects how punishing the community can be for newcomers.",
   "Sekiro: Shadows Die Twice": "One weapon, one posture system, no builds — critics admired the focus even when the difficulty wall frustrated players.",
   "Hollow Knight": "Hand-drawn art, a huge map and bosses that reward patience; critics noted how much game came from a small team.",
   "Animal Crossing: New Horizons": "Real-time seasons made it a daily routine; critics praised the calm, while the player score reflects slower updates.",
@@ -65,10 +66,10 @@ const NOTES = {
   "NieR: Automata": "Combat is only the surface — critics pointed to its multiple endings as the reason the game stays with you.",
   "Undertale": "You can finish it without fighting anything, and critics treated that choice as the game's whole argument.",
   "Dead Cells": "Combat feel first, runs second; critics praised how tightly the controls and the loop fit together.",
-  "Titanfall 2": "The campaign's movement and one time-bending level are what critics still single out years later.",
-  "Metal Gear Solid V: The Phantom Pain": "Systems-rich infiltration with almost no wrong way in; critics blamed its unfinished second half for holding it back.",
-  "Divinity: Original Sin II": "Elemental interactions and full co-op make every encounter a puzzle critics compared to tabletop play.",
-  "Monster Hunter: World": "Ecosystems and crafting depth; critics called the combat loop the most readable the series has ever been.",
+  "Apex Legends": "The ping system and movement were what critics singled out; players are much harsher about balance and monetisation.",
+  "Team Fortress 2": "Class design and map pacing gave critics a shooter they could read at a glance; going free to play kept it alive for over a decade.",
+  "Guild Wars 2": "Critics praised how open-world events and the no-subscription model changed the MMO routine, even if the story can wander.",
+  "Path of Exile": "Reviewers admired the build freedom and the free model; players stay for the leagues, though the complexity puts some off.",
   "Resident Evil 2": "The pursuer and the cramped station keep tension high; critics called it a model remake.",
   "INSIDE": "Wordless, tightly controlled and short — critics praised how much it says with almost nothing.",
   "Horizon Zero Dawn": "Machine hunting is the hook; critics praised the combat and found the human story the weaker half."
@@ -164,9 +165,13 @@ function renderDetail(g, i) {
           <div><dt>Genre</dt><dd>${g.g}</dd></div>
           <div><dt>Score platform</dt><dd>${PLATFORMS[g.p] || g.p}</dd></div>
           <div><dt>Metacritic rating</dt><dd>${label}</dd></div>
+          ${g.free ? `<div><dt>Price</dt><dd>Free to play</dd></div>` : ""}
         </dl>
 
-        <a class="cta" href="${metacriticUrl(g)}" target="_blank" rel="noopener">Read the reviews on Metacritic ↗</a>
+        <div class="cta-row">
+          ${g.free ? `<a class="cta dl" href="${g.dl}" target="_blank" rel="noopener">Download free on ${g.dlName} ↘</a>` : ""}
+          <a class="cta ghost" href="${metacriticUrl(g)}" target="_blank" rel="noopener">Reviews on Metacritic ↗</a>
+        </div>
 
         <div class="more">
           <h3>More like this</h3>
