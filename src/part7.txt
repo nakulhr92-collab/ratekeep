@@ -80,6 +80,24 @@ const verdictOf = s =>
   s >= 75 ? ["Generally favorable", "#ffc659"] :
             ["Mixed or average", "#ff8a8a"];
 
+/* Where to buy: the Steam page that supplied the cover art, or an official
+   store page for the games that are not sold on Steam. */
+const STORE_FALLBACK = {
+  "The Legend of Zelda: Breath of the Wild": ["Nintendo eShop", "https://www.nintendo.com/us/store/products/the-legend-of-zelda-breath-of-the-wild-switch/"],
+  "Super Mario Odyssey": ["Nintendo eShop", "https://www.nintendo.com/us/store/products/super-mario-odyssey-switch/"],
+  "The Legend of Zelda: Tears of the Kingdom": ["Nintendo eShop", "https://www.nintendo.com/us/store/products/the-legend-of-zelda-tears-of-the-kingdom-switch/"],
+  "Animal Crossing: New Horizons": ["Nintendo eShop", "https://www.nintendo.com/us/store/products/animal-crossing-new-horizons-switch/"],
+  "Bloodborne": ["PlayStation Store", "https://www.playstation.com/en-us/games/bloodborne/"],
+  "Minecraft": ["Minecraft Store", "https://www.minecraft.net/en-us/store/minecraft-deluxe-collection-pc"]
+};
+
+const storeOf = g => {
+  if (g.free) return [g.dlName, g.dl];
+  const m = (COVERS[slugOf(g.t)] || "").match(/steamstatic\.com\/steam\/apps\/(\d+)\//);
+  if (m) return ["Steam", "https://store.steampowered.com/app/" + m[1] + "/"];
+  return STORE_FALLBACK[g.t] || null;
+};
+
 function similarTo(g) {
   const others = GAMES.filter(x => x.t !== g.t);
   const same = others.filter(x => x.g === g.g)
@@ -104,6 +122,7 @@ function renderDetail(g, i) {
   const gapNote = gap >= 12 ? "Critics are markedly kinder than players." :
                   gap <= -8 ? "Players rate it higher than critics did." : "";
   const more = similarTo(g);
+  const store = storeOf(g);
 
   detailView.innerHTML = `
     <a class="backlink" href="#/">← All games</a>
@@ -169,7 +188,7 @@ function renderDetail(g, i) {
         </dl>
 
         <div class="cta-row">
-          ${g.free ? `<a class="cta dl" href="${g.dl}" target="_blank" rel="noopener">Download free on ${g.dlName} ↘</a>` : ""}
+          ${store ? `<a class="cta ${g.free ? "dl" : ""}" href="${store[1]}" target="_blank" rel="noopener">${g.free ? "Download free on " : "Buy on "}${store[0]} ↘</a>` : ""}
           <a class="cta ghost" href="${metacriticUrl(g)}" target="_blank" rel="noopener">Reviews on Metacritic ↗</a>
         </div>
 
