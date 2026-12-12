@@ -1,0 +1,62 @@
+<script>
+/* Ten more free-to-play games, each with its official Steam page.
+   Scores are Metacritic critic (/100) and user (/10) scores for PC. */
+GAMES.push(
+  { t:"Counter-Strike 2", y:2023, g:"Shooter", s:82, u:5.6, d:"Valve", p:"PC",
+    l:"counter-strike-2", free:1, dl:"https://store.steampowered.com/app/730/", dlName:"Steam",
+    desc:"The free successor to CS:GO, rebuilt on Source 2 with the same round-based, bomb-defusal rules. The economy of each round decides the next one." },
+  { t:"Warframe", y:2013, g:"Shooter", s:69, u:8.2, d:"Digital Extremes", p:"PC",
+    l:"warframe", free:1, dl:"https://store.steampowered.com/app/230410/", dlName:"Steam",
+    desc:"Space ninjas with guns: you build and mod Warframes, then run missions across the solar system. Free to play, with years of updates and a player-run trade economy." },
+  { t:"Destiny 2", y:2017, g:"Shooter", s:83, u:4.4, d:"Bungie", p:"PC",
+    l:"destiny-2", free:1, dl:"https://store.steampowered.com/app/1085660/", dlName:"Steam",
+    desc:"A shared-world shooter about Guardians defending the last city on Earth. The base game is free, and raids and seasonal stories carry the long game." },
+  { t:"War Thunder", y:2013, g:"Simulation", s:81, u:3.8, d:"Gaijin Entertainment", p:"PC",
+    l:"war-thunder", free:1, dl:"https://store.steampowered.com/app/236390/", dlName:"Steam",
+    desc:"Second World War and Cold War planes, tanks and ships in combined battles. Free to play, with detailed damage models and a long research tree." },
+  { t:"Albion Online", y:2018, g:"MMORPG", s:72, u:5.2, d:"Sandbox Interactive", p:"PC",
+    l:"albion-online", free:1, dl:"https://store.steampowered.com/app/761890/", dlName:"Steam",
+    desc:"A player-driven medieval MMO where players make the economy and full-loot PvP decides who holds territory. Free to play on PC and mobile." },
+  { t:"Lost Ark", y:2022, g:"RPG", s:81, u:4.8, d:"Smilegate", p:"PC",
+    l:"lost-ark", free:1, dl:"https://store.steampowered.com/app/1599340/", dlName:"Steam",
+    desc:"A free action RPG MMO with fast top-down combat and a large endgame of raids and daily content. Critics liked the polish; players argue about the grind." },
+  { t:"SMITE", y:2014, g:"MOBA", s:83, u:7.9, d:"Titan Forge Games", p:"PC",
+    l:"smite", free:1, dl:"https://store.steampowered.com/app/386360/", dlName:"Steam",
+    desc:"A third-person MOBA where you control a god directly instead of clicking to move. Free to play, with modes from 3v3 to 5v5 conquest." },
+  { t:"Paladins", y:2018, g:"Shooter", s:83, u:7.3, d:"Evil Mojo Games", p:"PC",
+    l:"paladins", free:1, dl:"https://store.steampowered.com/app/444090/", dlName:"Steam",
+    desc:"A free hero shooter with loadout cards and mounts. Teams pick champions and push objectives, with a fantasy look and a low barrier to entry." },
+  { t:"EVE Online", y:2003, g:"MMORPG", s:69, u:6.7, d:"CCP Games", p:"PC",
+    l:"eve-online", free:1, dl:"https://store.steampowered.com/app/8500/", dlName:"Steam",
+    desc:"A single-shard space MMO where players run the economy, alliances and wars. Free to play with an alpha clone, and famous for stories that reach the news." },
+  { t:"Star Wars: The Old Republic", y:2011, g:"MMORPG", s:85, u:6.1, d:"BioWare", p:"PC",
+    l:"star-wars-the-old-republic", free:1, dl:"https://store.steampowered.com/app/1286830/", dlName:"Steam",
+    desc:"A story-driven Star Wars MMO with eight class campaigns and full voice acting. The base game is free to play, with an optional subscription." }
+);
+
+Object.assign(COVERS, {
+  "counter-strike-2": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/library_600x900.jpg",
+  "warframe": "https://cdn.cloudflare.steamstatic.com/steam/apps/230410/library_600x900.jpg",
+  "destiny-2": "https://cdn.cloudflare.steamstatic.com/steam/apps/1085660/library_600x900.jpg",
+  "war-thunder": "https://cdn.cloudflare.steamstatic.com/steam/apps/236390/library_600x900.jpg",
+  "albion-online": "https://cdn.cloudflare.steamstatic.com/steam/apps/761890/library_600x900.jpg",
+  "lost-ark": "https://cdn.cloudflare.steamstatic.com/steam/apps/1599340/library_600x900.jpg",
+  "smite": "https://cdn.cloudflare.steamstatic.com/steam/apps/386360/library_600x900.jpg",
+  "paladins": "https://cdn.cloudflare.steamstatic.com/steam/apps/444090/library_600x900.jpg",
+  "eve-online": "https://cdn.cloudflare.steamstatic.com/steam/apps/8500/library_600x900.jpg",
+  "star-wars-the-old-republic": "https://cdn.cloudflare.steamstatic.com/steam/apps/1286830/library_600x900.jpg"
+});
+
+Object.assign(NOTES, {
+  "Counter-Strike 2": "Critics scored the tactical core, not the cosmetics; players are harsher about the move from CS:GO.",
+  "Warframe": "Reviewers liked the movement and build depth but found the systems hard to learn; players stay for the constant updates.",
+  "Destiny 2": "Critics praised the shooting and the raid design; the low player score tracks years of monetisation complaints.",
+  "War Thunder": "Critics rated the vehicle combat highly; the player score reflects grind and economy complaints.",
+  "Albion Online": "Reviewers called it a proper old-school sandbox MMO; the player score shows how brutal full-loot PvP feels.",
+  "Lost Ark": "Critics liked the combat and polish; players mark it down for the endgame grind and monetisation.",
+  "SMITE": "Critics praised how well the third-person view works; players rate it well above most free MOBAs.",
+  "Paladins": "Reviewers found a generous free shooter with real depth; the player score is split on balance and monetisation.",
+  "EVE Online": "Critics admired the scale and the player-driven economy; the player score reflects how unforgiving it is.",
+  "Star Wars: The Old Republic": "Critics praised the class stories and production; players are cooler on the free-to-play limits."
+});
+</script>
