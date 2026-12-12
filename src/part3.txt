@@ -30,7 +30,7 @@
 
   <footer>
     <span>RateKeep · built for browsing · <a href="https://github.com/nakulhr92-collab/ratekeep" target="_blank" rel="noopener">Source on GitHub</a></span>
-    <span>Scores: <a href="https://www.metacritic.com" target="_blank" rel="noopener">Metacritic</a> critic and user scores, for the platform shown on each page. Cover art © their respective publishers, sourced from Steam, Wikipedia and minecraft.net for this demo.</span>
+    <span>Scores: <a href="https://www.metacritic.com" target="_blank" rel="noopener">Metacritic</a> critic and user scores, for the platform shown on each page. Free games link to the publisher's own store page. Cover art © their respective publishers, sourced from Steam, Wikipedia and minecraft.net for this demo.</span>
   </footer>
 </div>
 
